@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head><script>window.RAIZ="../../../"</script><script src="../../../movo.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de Pago</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="stylesPagos.css" rel="stylesheet">
+</head>
+<body>
+<div class="container d-flex justify-content-center align-items-center my-5">
+        <div class="card shadow-sm" style="max-width: 700px; width: 100%;">
+            <div class="card-header bg-primary text-white text-center">
+                <h2 class="h4 mb-0">Resumen de Pago</h2>
+            </div>
+            <div class="card-body">
+                <!-- Mostrar los servicios seleccionados -->
+                
+                    <div class="list-group mb-4">
+                        <div id="resumen"></div>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        
+                        <button class="btn btn-success me-2" id="botonPagar">Pagar</button>
+                    </div>
+
+                    <div id="metodosPago" class="d-none">
+                        <h5>Seleccione su método de pago:</h5>
+                        <select id="metodoPago" class="form-select">
+                            <option value="tarjeta_credito">Tarjeta de Crédito</option>
+                            <option value="tarjeta_debito">Tarjeta de Débito</option>
+                            <option value="transferencia">Transferencia Bancaria</option>
+                            <option value="paypal">PayPal</option>
+                        </select>
+                        <button id="mostrarFormulario" class="btn btn-primary mt-3">Continuar</button>
+                    </div>
+
+                    <div id="formularioPago" class="d-none">
+                        <h5>Formulario de Pago</h5>
+                        <form>
+                            <label for="nombreTitular" class="form-label">Nombre del Titular</label>
+                            <input type="text" id="nombreTitular" name="nombreTitular" placeholder="Nombre del Titular" class="form-control mb-2">
+
+                            <label for="numeroTarjeta" class="form-label">Número de Tarjeta</label>
+                            <input type="text" id="numeroTarjeta" name="numeroTarjeta" placeholder="Número de Tarjeta" class="form-control mb-2">
+
+                            <label for="fechaExpiracion" class="form-label">Fecha de Expiración</label>
+                            <input type="month" id="fechaExpiracion" name="fechaExpiracion" class="form-control mb-2">
+
+                            <label for="cvv" class="form-label">CVV</label>
+                            <input type="text" id="cvv" name="cvv" placeholder="CVV" class="form-control mb-2">
+
+                            <button type="button" id="confirmarPago" class="btn btn-success">Confirmar Pago</button>
+                        </form>
+                    </div>
+                
+                    <p class="text-danger">No se encontraron servicios para procesar.</p>
+                
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="application/json" id="serviciosDetalles">[]</script>
+    <script>(()=>{const sel=JSON.parse(sessionStorage.getItem('pago')||'[]');document.getElementById('serviciosDetalles').textContent=JSON.stringify(sel);let t=0;const h=sel.map(x=>{const s=MOVO.db().servicios.find(y=>y.id_servicio==(x.servicioId??x.id_servicio));if(!s)return'';t+=+s.precio_servicio;return `<p>${s.nombre_servicio.replace(/</g,'&lt;')} · $${+s.precio_servicio}</p>`}).join('')+`<p class="h5">Total a pagar: $${t}</p>`;const r=document.getElementById('resumen')||document.body.appendChild(document.createElement('div'));r.innerHTML=h})()</script>
+<script src="pagos.js"></script>
+</body>
+</html>
